@@ -609,7 +609,11 @@ object HeadUnitScreenConfig {
             return false
         }
 
-        if( (diffW > 0 && getNegotiatedWidth() == finalSurfaceW) || (diffH > 0 && getNegotiatedHeight() == finalSurfaceH)) {
+        // Only ignore when the surface is sized to the video itself (both axes match the negotiated
+        // resolution). Matching just one axis is a real layout change, e.g. on Harman GWMv2 the
+        // surface grows 1438x720 -> 1920x720 once the OEM side card is hidden; with 1080p negotiated
+        // the width equals 1920 and the margins from the smaller surface were never reset.
+        if (getNegotiatedWidth() == finalSurfaceW && getNegotiatedHeight() == finalSurfaceH) {
             AppLog.i("[UI_DEBUG_FIX] Surface mismatch detected but matches negotiated resolution. Usable: ${screenWidthPx}x${screenHeightPx}, Actual surface: ${finalSurfaceW}x${finalSurfaceH}. Ignoring.")
             return false
         }
