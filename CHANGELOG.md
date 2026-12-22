@@ -1,3 +1,17 @@
+# DiAuto 0.3.13 — 2026-12-22
+
+- Wireless: wake a phone that was on the car's Bluetooth before DiAuto was listening. 15 s after Connect, or by itself after 90 s for a phone on the Auto Start list; at most twice per start, never during a call or a session, and paused on a unit where a wake cost the hands-free link (#69, #59, #50).
+- Wireless: reopen the Bluetooth listeners when the car's stack drops them, for example after the phone is unpaired or the car's Bluetooth is switched off and on. DiAuto had to be force-stopped before (#77).
+- Wi-Fi Direct: the join watchdog leaves the group alone until a phone has been given its credentials. It rebuilt the network every minute with no phone connecting, on 2.4 GHz from the second time (#59).
+- Split screen: a wireless session whose window changes shape is ended and reconnected once, so the picture is drawn for the new window. USB sessions keep their resolution until the cable is replugged (#61).
+- First connection after a start: keep the system bar margin, so the bottom of the picture is not under the BYD bar (#72).
+- Dashboard map: reopen it when a session reconnects under the projection screen (#58).
+- Navigation: a merge the phone sends without a side is drawn as "continue" instead of clearing the HUD, the cluster and the turn card (#58).
+- Returning to DiAuto on TextureView and GLES: ask for a new picture at once, and count it as repaired only after a keyframe (#70, by JuanGaVS).
+- New option, off by default: play Android Auto media, navigation prompts and the Assistant on the car's own Media, Navi and Voice volume sliders (#56, by 07x01313480).
+- Android 7: the About screen no longer crashes, and an access point that comes up without an address is switched off and not started again instead of being reported as up (#50).
+- Diagnostics: the report lists the displays, the known BYD packages and the state of the dashboard map (#64), and keeps the connection lines it used to drop, with the network name hidden.
+
 # DiAuto 0.3.12 — 2026-10-17
 
 - Windshield HUD: re-send the instrument navigation state (0x43E0003A = 2) at most every 3.5 s while guidance shows, as the stock map does. The stock map resets it when the cluster display appears, the navi mode changes or the map app starts, which hid the arrows until the route was restarted (#41).

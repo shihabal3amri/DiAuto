@@ -17,14 +17,14 @@ this is not Apple CarPlay.
 
 ![Android Auto with the current music card and a freely panned map, without a destination](site/assets/projection-music.png)
 
-## What’s new in 0.3.12
+## What’s new in 0.3.13
 
-- Android Auto’s map on the instrument cluster (Google Maps, Waze) with DiPlay’s turn card, following the cluster theme by itself.
-- Windshield HUD arrows appear as soon as a route starts and stay on, and numbered roundabouts show their exit.
-- Reconnecting during a route no longer ends in “Connection lost”, and a reconnect loop on the car’s Wi-Fi is fixed.
-- Exiting Android Auto from the phone no longer reconnects by itself, and a phone removed from auto-start stays removed.
-- Hiding the status bar no longer drops the picture to 800x480, and head units without a verified HEVC decoder get 1080p.
-- DiLink 3.0: HUD and cluster guidance, and a long press on the voice button opens the phone’s assistant.
+- Wireless also starts with a phone that was already on the car’s Bluetooth before DiAuto opened. Tapping Connect phone is the quickest way.
+- Pairing the phone again or restarting the car’s Bluetooth no longer needs a DiAuto restart, and the Wi-Fi Direct network is left alone while no phone is joining.
+- Split screen: a wireless session reconnects once to draw the picture for the new window instead of leaving it stretched.
+- The dashboard map comes back after a reconnect, and directions stay on screen through a merge.
+- The first connection no longer draws the bottom of the picture under the BYD bar.
+- New option, off by default: Android Auto on the car’s own Media, Navi and Voice volume sliders.
 
 ## Features
 

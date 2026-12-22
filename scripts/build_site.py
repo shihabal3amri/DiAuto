@@ -8,8 +8,8 @@ SITE = ROOT / 'site'
 data = json.loads((SITE / 'content.json').read_text())
 BASE = 'https://shihabal3amri.github.io/DiAuto/'
 REPO = 'https://github.com/shihabal3amri/DiAuto'
-RELEASE = REPO + '/releases/tag/v0.3.12'
-DOWNLOAD = REPO + '/releases/download/v0.3.12/DiAuto-v0.3.12.apk'
+RELEASE = REPO + '/releases/tag/v0.3.13'
+DOWNLOAD = REPO + '/releases/download/v0.3.13/DiAuto-v0.3.13.apk'
 for lang, d in data.items():
     folder = SITE if lang == 'en' else SITE / lang
     folder.mkdir(exist_ok=True)
@@ -27,7 +27,7 @@ for lang, d in data.items():
 <meta property="og:title" content="DiAuto — Android Auto for BYD"><meta property="og:description" content="{e(d['promise'])}"><meta property="og:image" content="{BASE}assets/projection-music.png"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
 </head><body><main>
 <header><a class="brand" href="{prefix}"><img src="{prefix}assets/icon.svg" width="56" height="56" alt=""><span><strong>DiAuto</strong><small>{e(d['tag'])}</small></span></a><nav class="languages" aria-label="Language">{nav}</nav></header>
-<section class="hero"><div class="meta"><span class="badge">{e(d['badge'])} · <bdi>0.3.12</bdi></span>{downloads}</div><h1>{e(d['title']).replace(chr(10),'<br>')}</h1><p class="intro">{e(d['intro'])}</p><div class="actions"><a class="button" href="{DOWNLOAD}">{e(d['download'])} <span aria-hidden="true">↓</span></a><a class="button secondary" href="#install">{e(d['install'])}</a></div><p class="promise">{e(d['promise'])}</p><p class="note">{e(d['requires'])}</p><p class="note support-scope"><strong>{e(d['supportScope'])}</strong></p></section>
+<section class="hero"><div class="meta"><span class="badge">{e(d['badge'])} · <bdi>0.3.13</bdi></span>{downloads}</div><h1>{e(d['title']).replace(chr(10),'<br>')}</h1><p class="intro">{e(d['intro'])}</p><div class="actions"><a class="button" href="{DOWNLOAD}">{e(d['download'])} <span aria-hidden="true">↓</span></a><a class="button secondary" href="#install">{e(d['install'])}</a></div><p class="promise">{e(d['promise'])}</p><p class="note">{e(d['requires'])}</p><p class="note support-scope"><strong>{e(d['supportScope'])}</strong></p></section>
 <section class="gallery"><h2>{e(d['gallery'])}</h2><div class="screens">{pics}</div></section>
 <div class="grid"><section class="card" id="install"><span class="eyebrow">01</span><h2>{e(d['setup'])}</h2><ol>{''.join('<li>'+e(x)+'</li>' for x in d['steps'])}</ol><p class="note">{e(d['bssid'])}</p><a href="{REPO}/blob/main/docs/INSTALL.md">{e(d['adb'])} ↗</a></section>
 <section class="card"><span class="eyebrow">02</span><h2>{e(d['whats'])}</h2><ul>{''.join('<li>'+e(x)+'</li>' for x in d['features'])}</ul><a href="{RELEASE}">{e(d['notes'])} ↗</a><h3>{e(d['compat'])}</h3><p>{e(d['compatText'])}</p></section></div>
