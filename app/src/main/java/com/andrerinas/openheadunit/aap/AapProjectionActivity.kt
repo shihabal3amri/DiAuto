@@ -217,6 +217,8 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
     // Age and escalation state of the surface the decoder currently renders to. Reset together in
     // onSurfaceChanged, so each relaunch gets exactly one focus cycle.
     private var lastSurfaceSetMs = 0L
+    /** Margins last sent to the phone via UpdateUiConfigRequest in this activity. */
+    private var lastSentUiMargins: List<Int>? = null
     private var warmRelaunchCycleSpent = false
 
     /**
@@ -1584,24 +1586,33 @@ class AapProjectionActivity : SurfaceActivity(), IProjectionView.Callbacks, Vide
         val prevUsableW = HeadUnitScreenConfig.getUsableWidth()
         val prevUsableH = HeadUnitScreenConfig.getUsableHeight()
 
-        if (HeadUnitScreenConfig.updateSurfaceDimensions(width, height)) {
+        val surfaceChanged = HeadUnitScreenConfig.updateSurfaceDimensions(width, height)
+        if (surfaceChanged) {
             AppLog.i("[UI_DEBUG_FIX] Surface mismatch! Expected: ${prevUsableW}x${prevUsableH}, Actual: ${width}x${height}")
 
             // Cache the real surface size for next session
             rememberSurface(width, height)
+        }
 
-            if (commManager.connectionState.value is CommManager.ConnectionState.TransportStarted) {
-                // AA is already running → send corrected per-side margins dynamically
-                commManager.sendUpdateUiConfigRequest(
-                    HeadUnitScreenConfig.getLeftMargin(),
-                    HeadUnitScreenConfig.getTopMargin(),
-                    HeadUnitScreenConfig.getRightMargin(),
-                    HeadUnitScreenConfig.getBottomMargin()
-                )
+        if (commManager.connectionState.value is CommManager.ConnectionState.TransportStarted) {
+            // AA is already running → send corrected per-side margins dynamically.
+            // Compare against what the phone was last told, not only against the local config:
+            // on Harman GWMv2 the surface flips 1438 -> 1920 -> 1438 -> 1920 while the OEM side
+            // card hides, the local config settles back to full width on its own, and the final
+            // 1920 change looked like "no mismatch" — the phone kept the narrow margins.
+            val margins = listOf(
+                HeadUnitScreenConfig.getLeftMargin(),
+                HeadUnitScreenConfig.getTopMargin(),
+                HeadUnitScreenConfig.getRightMargin(),
+                HeadUnitScreenConfig.getBottomMargin()
+            )
+            if (surfaceChanged || margins != lastSentUiMargins) {
+                commManager.sendUpdateUiConfigRequest(margins[0], margins[1], margins[2], margins[3])
+                lastSentUiMargins = margins
                 AppLog.i("[UI_DEBUG_FIX] AA is already running, send corrected via sendUpdateUiConfigRequest")
             }
-            // If transport not started yet, ServiceDiscoveryResponse will use the corrected values automatically.
         }
+        // If transport not started yet, ServiceDiscoveryResponse will use the corrected values automatically.
 
         when (commManager.connectionState.value) {
             is CommManager.ConnectionState.Connected -> {
